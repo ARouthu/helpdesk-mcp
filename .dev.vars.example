@@ -1,0 +1,11 @@
+# Copy to .dev.vars for `npm run dev`. .dev.vars is git-ignored; never commit it.
+
+# Lets the MCP Inspector call http://localhost:8788/mcp without logging in.
+# Only works on localhost. Remove it to test the real GitHub login locally.
+DEV_AUTH_BYPASS=true
+
+MCP_RESOURCE=http://localhost:8788/mcp
+
+# From a GitHub OAuth App whose callback URL is http://localhost:8788/callback
+GITHUB_CLIENT_ID=
+GITHUB_CLIENT_SECRET=

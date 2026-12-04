@@ -1,0 +1,33 @@
+{
+  "name": "helpdesk-mcp",
+  "version": "1.0.0",
+  "description": "A remote MCP server that lets Claude or Microsoft Copilot act as an IT help desk. Cloudflare Workers + D1, GitHub OAuth.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:migrate:local": "wrangler d1 migrations apply helpdesk --local",
+    "db:migrate:remote": "wrangler d1 migrations apply helpdesk --remote",
+    "inspector": "npx @modelcontextprotocol/inspector@latest",
+    "test": "tsx --test test/*.test.ts",
+    "typecheck": "tsc --noEmit -p . && tsc --noEmit -p test"
+  },
+  "dependencies": {
+    "@cloudflare/workers-oauth-provider": "^1.2.4",
+    "@modelcontextprotocol/server": "2.4.0",
+    "agents": "^0.33.0",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261127.1",
+    "@types/node": "^22.10.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0",
+    "wrangler": "^4.0.0"
+  }
+}
