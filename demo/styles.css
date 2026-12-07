@@ -150,15 +150,6 @@ button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); 
 .chips button:hover { border-color: var(--accent); color: var(--accent); }
 
 /* Results */
-#result { display: flex; flex-direction: column; gap: 14px; margin-top: 32px; scroll-margin-top: 16px; }
-.empty {
-  border: 1.5px dashed var(--border);
-  border-radius: 14px;
-  padding: 28px;
-  text-align: center;
-  color: var(--muted);
-}
-
 .status {
   display: flex;
   gap: 12px;
