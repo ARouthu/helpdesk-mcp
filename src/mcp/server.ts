@@ -23,7 +23,7 @@ export function buildServer(db: Db, user: User): McpServer {
     {
       title: "Search IT knowledge base",
       description:
-        "Search Brightline's IT how-to articles. Call this first for any IT question. It returns either an article to answer from, " +
+        "Search the IT how-to articles. Call this first for any IT question. It returns either an article to answer from, " +
         "with its source, or a decision to escalate (security incidents, access requests, or questions the knowledge base can't answer confidently).",
       inputSchema: s.searchKnowledgeBaseShape,
       annotations: { readOnlyHint: true, openWorldHint: false },

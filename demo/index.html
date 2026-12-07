@@ -3,41 +3,72 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>helpdesk-mcp demo</title>
+  <title>IT Help Desk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header>
-    <h1>helpdesk-mcp</h1>
-  </header>
+  <nav class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">IT</span>
+      <span>IT Help Desk</span>
+    </div>
+    <a href="https://github.com/arouthu/helpdesk-mcp">View source</a>
+  </nav>
 
-  <main>
-    <section id="setup">
-      <label for="provider">Provider</label>
-      <select id="provider">
-        <option value="claude">Claude</option>
-        <option value="openai">ChatGPT</option>
-        <option value="gemini">Gemini</option>
-      </select>
+  <div class="page">
+    <header class="hero">
+      <span class="tag">helpdesk-mcp demo</span>
+      <h1>What's going wrong?</h1>
+      <p>Describe an IT problem. The assistant checks for known outages, searches the help articles, asks follow-up questions, and opens a ticket when it should.</p>
+    </header>
 
-      <label for="api-key">API key</label>
-      <input id="api-key" type="password" autocomplete="off">
+    <div id="thread" class="thread" aria-live="polite"></div>
 
-      <button id="start">Start</button>
-      <button id="replay">Sample conversation</button>
+    <form id="ask" class="ask">
+      <label for="problem" class="visually-hidden">Describe your problem</label>
+      <textarea id="problem" rows="3" placeholder="e.g. My VPN keeps dropping every few minutes"></textarea>
+      <div class="ask-footer">
+        <button type="button" id="new-chat" class="link-button" hidden>New conversation</button>
+        <span class="hint">Press Enter to send</span>
+        <button type="submit" id="send">Send</button>
+      </div>
+    </form>
+
+    <div class="examples" id="examples">
+      <span>Try an example</span>
+      <div class="chips">
+        <button type="button">My VPN keeps dropping</button>
+        <button type="button">The printer on the 3rd floor is not working</button>
+        <button type="button">Outlook isn't working</button>
+        <button type="button">I clicked a link in an email and typed my password</button>
+        <button type="button">I need admin rights on my laptop</button>
+        <button type="button">What's for lunch in the cafeteria?</button>
+      </div>
+    </div>
+
+    <section id="tickets" class="tickets" hidden>
+      <h2>Your tickets</h2>
+      <p class="note">Demo tickets are saved only in this browser. Nothing is sent anywhere.</p>
+      <ul id="ticket-list"></ul>
     </section>
 
-    <section id="chat">
-      <div id="messages"></div>
-      <form id="chat-form">
-        <input id="message" type="text" autocomplete="off">
-        <button type="submit">Send</button>
-      </form>
+    <section class="how">
+      <h2>How it works</h2>
+      <ol>
+        <li><strong>Claude runs the conversation.</strong> It decides when to check the status page, search the help articles, ask a follow-up question, or open a ticket.</li>
+        <li><strong>The help desk's code makes the safety calls.</strong> Rules in the search tool flag security incidents, access requests and "let me talk to a person", and tell Claude to hand them to a human instead of troubleshooting.</li>
+        <li><strong>Confidence check.</strong> If the best article covers less than 40% of the question, Claude asks a follow-up question, then offers a ticket instead of guessing.</li>
+        <li><strong>Tickets need your yes.</strong> Claude can suggest a ticket, but only your click sends it.</li>
+      </ol>
+      <p>The tools are the same ones the helpdesk-mcp server gives Claude and Copilot. The help articles are written for a made-up company.</p>
     </section>
-  </main>
+  </div>
 
-  <footer></footer>
-
-  <script type="module" src="app.js"></script>
+  <script src="helpdesk.js"></script>
+  <script src="ai.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>

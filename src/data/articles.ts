@@ -1,5 +1,5 @@
 /**
- * Knowledge base for the fictional company "Brightline".
+ * Knowledge base for the a fictional company.
  * Every article, product name and policy here is made up for the demo.
  */
 export interface Article {
@@ -19,7 +19,7 @@ export const ARTICLES: Article[] = [
     body: `Use the GlobalConnect client to reach internal sites from outside the office.
 1. Open GlobalConnect from the system tray (Windows) or menu bar (macOS).
 2. Enter the portal address vpn.brightline.example and click Connect.
-3. Sign in with your Brightline email and password, then approve the MFA prompt on your phone.
+3. Sign in with your work email and password, then approve the MFA prompt on your phone.
 4. When the shield icon turns green you are connected.
 If GlobalConnect is not installed, install it from Company Portal. You do not need the VPN in the office or for email, Teams or OneDrive.`,
   },
@@ -41,19 +41,19 @@ If it still fails, note the error code shown in GlobalConnect and open a ticket.
     title: "Connect to the office Wi-Fi",
     category: "network",
     tags: ["wifi", "wireless", "office", "brightline-corp", "network"],
-    body: `Employee laptops should join the Brightline-Corp network automatically.
-1. Click the Wi-Fi icon and choose Brightline-Corp.
-2. Sign in with your Brightline email and password when asked. Accept the certificate if prompted.
-3. Phones and personal devices must use Brightline-Guest instead.
-If Brightline-Corp does not appear or rejects your password, forget the network, restart Wi-Fi and try again. Recent password changes can take 15 minutes to reach the wireless system.`,
+    body: `Employee laptops should join the Corp-WiFi network automatically.
+1. Click the Wi-Fi icon and choose Corp-WiFi.
+2. Sign in with your work email and password when asked. Accept the certificate if prompted.
+3. Phones and personal devices must use Guest-WiFi instead.
+If Corp-WiFi does not appear or rejects your password, forget the network, restart Wi-Fi and try again. Recent password changes can take 15 minutes to reach the wireless system.`,
   },
   {
     id: "wifi-guest",
     title: "Wi-Fi for visitors and personal devices",
     category: "network",
     tags: ["wifi", "guest", "visitor", "personal device", "phone"],
-    body: `Visitors and personal phones use the Brightline-Guest network.
-1. Join Brightline-Guest.
+    body: `Visitors and personal phones use the Guest-WiFi network.
+1. Join Guest-WiFi.
 2. A browser page opens; enter the visitor's email address and accept the terms.
 3. Access lasts 24 hours, then the visitor repeats the sign-up.
 Guest Wi-Fi reaches the internet only, not internal sites or printers. Reception can also print a daily guest code for workshops.`,
@@ -64,7 +64,7 @@ Guest Wi-Fi reaches the internet only, not internal sites or printers. Reception
     category: "accounts",
     tags: ["password", "reset", "forgot", "expired", "change"],
     body: `Use the self-service portal at password.brightline.example.
-1. Choose "Forgot password" and enter your Brightline email.
+1. Choose "Forgot password" and enter your work email.
 2. Approve the MFA prompt or enter the code sent to your recovery phone.
 3. Choose a new password of at least 14 characters that you have not used before.
 4. On your laptop, lock and unlock the screen with the new password so it syncs.
@@ -86,7 +86,7 @@ If the account locks again right after unlocking and you did not cause it, treat
     title: "Set up multi-factor authentication (MFA)",
     category: "accounts",
     tags: ["mfa", "2fa", "authenticator", "two factor", "verification"],
-    body: `Brightline uses the Authenticator app for MFA.
+    body: `We use the Authenticator app for MFA.
 1. Install the Authenticator app on your phone.
 2. On a computer, go to account.brightline.example > Security info > Add method.
 3. Choose Authenticator app and scan the QR code with the app.
@@ -111,7 +111,7 @@ If the old phone is already gone and you have no backup method, the help desk mu
     tags: ["email", "phone", "mobile", "outlook app", "iphone", "android"],
     body: `Work email on phones is only supported in the Outlook mobile app.
 1. Install Outlook from the App Store or Google Play.
-2. Open it, enter your Brightline email and sign in.
+2. Open it, enter your work email and sign in.
 3. Approve the MFA prompt and accept the device protection policy.
 The built-in iOS Mail and Gmail apps are blocked for work accounts. If Outlook says your device is not compliant, update the phone's operating system and set a screen lock.`,
   },
@@ -133,7 +133,7 @@ Being added to a shared mailbox needs approval from the mailbox owner; that is h
     tags: ["out of office", "automatic reply", "vacation", "email", "outlook"],
     body: `1. In Outlook, go to File > Automatic Replies (Windows) or Tools > Automatic Replies (macOS). In Outlook on the web: Settings > Mail > Automatic replies.
 2. Turn on automatic replies and set a start and end time.
-3. Write one message for people inside Brightline and, if you like, a shorter one for external senders.
+3. Write one message for coworkers and, if you like, a shorter one for external senders.
 Replies stop automatically at the end time.`,
   },
   {
@@ -152,11 +152,11 @@ Mailbox size increases are not available.`,
     title: "Add an office printer",
     category: "printing",
     tags: ["printer", "add printer", "print", "install printer", "followme"],
-    body: `Brightline uses FollowMe printing: you print to one queue and release the job at any printer.
+    body: `We use FollowMe printing: you print to one queue and release the job at any printer.
 1. Windows: Settings > Bluetooth & devices > Printers > Add device, choose FollowMe-Print. macOS: install "FollowMe Printing" from Company Portal.
 2. Print as usual to FollowMe-Print.
 3. At any printer, tap your badge on the reader and choose the job to release.
-Jobs are kept for 24 hours. You must be on Brightline-Corp Wi-Fi or the VPN.`,
+Jobs are kept for 24 hours. You must be on Corp-WiFi or the VPN.`,
   },
   {
     id: "printer-troubleshoot",
@@ -201,7 +201,7 @@ If it is still slow after these steps, open a ticket with the laptop's asset tag
 1. Open Company Portal from the Start menu or Applications.
 2. Search for the app and click Install.
 3. Installs finish in the background; you may be asked to restart.
-Software that is not in Company Portal needs a software request, which goes through license and security review. You do not have admin rights on Brightline laptops.`,
+Software that is not in Company Portal needs a software request, which goes through license and security review. You do not have admin rights on work laptops.`,
   },
   {
     id: "os-updates",

@@ -54,7 +54,7 @@ async function showConsent(request: Request, env: Env): Promise<Response> {
   const clientName = escapeHtml(client.clientName || "An MCP client");
   const redirectHost = escapeHtml(safeHost(oauthReq.redirectUri));
   const body = `
-    <p><strong>${clientName}</strong> wants to use the Brightline IT Help Desk on your behalf.</p>
+    <p><strong>${clientName}</strong> wants to use the IT Help Desk on your behalf.</p>
     <p>It will be able to search IT articles, check system status, and create, read and update <em>your</em> tickets.</p>
     <p class="muted">After you approve, you'll be sent back to <code>${redirectHost}</code>.</p>
     <form method="POST" action="/authorize">
@@ -166,7 +166,7 @@ function landingPage(url: URL): Response {
   const endpoint = escapeHtml(`${url.origin}/mcp`);
   return htmlResponse(
     page(
-      "Brightline IT Help Desk (MCP)",
+      "IT Help Desk (MCP)",
       `<p>This is a remote MCP server. Add it to Claude or Copilot Studio with this URL:</p><p><code>${endpoint}</code></p>
        <p class="muted">You'll be asked to sign in with GitHub. Every user sees only their own tickets.</p>`,
     ),

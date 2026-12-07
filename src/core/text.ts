@@ -51,6 +51,8 @@ export function stem(word: string): string {
   for (const suffix of ["ing", "ed", "er"]) {
     if (w.length - suffix.length >= 3 && w.endsWith(suffix)) {
       w = w.slice(0, -suffix.length);
+      // "dropping" -> "dropp" -> "drop", so it matches "drops". Keeps ll/ss/zz/ff ("installed" -> "install").
+      if (/([bdgmnprt])\1$/.test(w)) w = w.slice(0, -1);
       break;
     }
   }
