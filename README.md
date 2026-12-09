@@ -2,7 +2,7 @@
 
 An IT help desk that an AI assistant (Claude or Microsoft Copilot) can run. It is an MCP server: it gives the assistant a small set of tools to answer IT questions from a knowledge base, check for outages, and open and track tickets. When a question needs a person, such as a security incident or an access request, the server escalates it instead of answering.
 
-The company in the knowledge base is made up.
+The company in the knowledge base is hypothetical.
 
 ## Demo
 
@@ -58,7 +58,7 @@ A user asks the assistant something like "My VPN keeps dropping." The assistant 
 `search_knowledge_base` makes one of two decisions: answer, or escalate.
 
 1. **Escalation rules run first.** Some questions should never get an automatic answer: "I clicked a link and typed my password", "my laptop was stolen", "I need admin rights", "let me talk to a person". These match simple text rules and go straight to a person.
-2. **Then search.** The question is matched against 25 help articles using BM25, a standard keyword-ranking method.
+2. **Then search.** The question is matched against 39 help articles using BM25, a standard keyword-ranking method.
 3. **Then a confidence check.** If the best article covers less than 40% of the question, the server escalates instead of guessing.
 
 ## Security
