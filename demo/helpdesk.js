@@ -133,8 +133,19 @@ function matchEscalationRule(question        )                   {
 
 // ---- src/data/articles.ts ----
 /**
- * Knowledge base for a hypothetical company.
- * Every article, product name and policy here is hypothetical, written for the demo.
+ * Knowledge base for a hypothetical company, written to show how the help desk
+ * tools would work for a real IT team.
+ *
+ * The company: about 400 employees working in the office and from home, on Microsoft 365.
+ * - Email and collaboration: Outlook, Teams, OneDrive, SharePoint, Word, Excel, PowerPoint
+ * - Sign-in and security: Microsoft Entra ID single sign-on, MFA with the Authenticator app, Windows Hello
+ * - Devices: Windows 11 and Mac laptops managed with Intune (Company Portal), encrypted with BitLocker or FileVault
+ * - Network: the GlobalConnect VPN, Corp-WiFi for laptops and Guest-WiFi for everything else
+ * - Printing: FollowMe printing, released at any printer with your badge
+ *
+ * How the IT team works: self-service articles first, a status page for outages,
+ * and a ticket for anything else. Security incidents and access requests always go to a person.
+ * The company, its policies, web addresses, and the GlobalConnect and FollowMe products are hypothetical.
  */
                           
              
@@ -587,6 +598,148 @@ Office licenses come with your account; you do not need to buy or enter a produc
 3. In the room, the Teams panel by the door shows your meeting; tap Join to start it on the room screen.
 4. To show your laptop without a meeting, plug the HDMI or USB-C cable on the table into your laptop.
 Rooms you have booked but do not check in to within 15 minutes are released for others.`,
+  },
+
+  // ---- The company's Microsoft 365 and device management tools ----
+
+  {
+    id: "sharepoint-sync",
+    title: "Open or sync a SharePoint team site",
+    category: "software",
+    tags: ["sharepoint", "team site", "shared files", "team files", "sync library", "document library", "file explorer", "finder"],
+    body: `Each team keeps its shared files on a SharePoint site, which is also the Files tab in that team's Teams channel.
+1. Open the site from Teams (Files tab > Open in SharePoint) or from sharepoint.example.com.
+2. To work on the files from File Explorer or Finder, click Sync in the document library's toolbar. The library appears under your company name next to OneDrive.
+3. Use Add shortcut to My files instead of Sync if you only need a few folders; it is faster and uses less disk space.
+If a site says you do not have access, ask the site owner, or the help desk will route the request for approval.`,
+  },
+  {
+    id: "file-restore",
+    title: "Restore a deleted or overwritten file in OneDrive or SharePoint",
+    category: "software",
+    tags: ["restore", "deleted file", "recycle bin", "version history", "previous version", "old version back", "overwritten", "overwrote", "recover file"],
+    body: `Deleted files are kept for 93 days, and every save keeps an earlier version.
+1. Deleted file: open OneDrive or the SharePoint site in a browser, choose Recycle bin, select the file and click Restore.
+2. Overwritten or wrongly edited file: right-click the file > Version history, then Restore the version you want.
+3. A whole folder changed by mistake: in OneDrive settings, choose Restore your OneDrive and pick a date and time before the change.
+If the file was on your laptop only and never in OneDrive, it cannot be recovered this way; open a ticket quickly.`,
+  },
+  {
+    id: "device-compliance",
+    title: "Device not compliant, or access blocked on your laptop or phone",
+    category: "devices",
+    tags: ["not compliant", "compliance", "device requirements", "does not meet requirements", "email blocked", "intune", "company portal", "access blocked", "conditional access"],
+    body: `Email, Teams and internal sites only open on devices that meet the security rules: encrypted, up to date, and with a screen lock.
+1. Open Company Portal > Devices, choose this device and click Check status.
+2. Fix each item it lists, such as installing updates, turning on encryption or setting a screen lock.
+3. Click Check status again; access returns within about 15 minutes.
+4. Phones: update the operating system and keep the Company Portal app installed.
+Personal laptops cannot be made compliant; use Outlook and Teams on the web from them instead.`,
+  },
+  {
+    id: "new-laptop-setup",
+    title: "Set up a new or replacement laptop",
+    category: "devices",
+    tags: ["new laptop", "replacement laptop", "autopilot", "first sign in", "enrollment", "setup"],
+    body: `New laptops come straight from the supplier and set themselves up when you sign in.
+1. Connect to Wi-Fi or a network cable, and keep the laptop plugged in.
+2. Sign in with your work email and approve the MFA prompt.
+3. Wait while the company apps and settings install; this takes 30 to 60 minutes. Do not restart it yourself.
+4. Sign in to OneDrive; your Desktop and Documents come back automatically if they were backed up.
+5. Return the old laptop to the IT bar within two weeks.
+If setup stops with an error code, take a photo of the screen and open a ticket from another device.`,
+  },
+  {
+    id: "windows-hello",
+    title: "Windows Hello PIN, face or fingerprint sign-in",
+    category: "accounts",
+    tags: ["windows hello", "pin", "fingerprint", "face recognition", "forgot pin", "sign in to laptop"],
+    body: `Windows Hello lets you sign in to your laptop with a PIN, your face or your fingerprint.
+1. Go to Settings > Accounts > Sign-in options.
+2. Choose PIN, Facial recognition or Fingerprint and follow the steps. A PIN is required first.
+3. Forgot your PIN: on the sign-in screen, click I forgot my PIN, approve the MFA prompt and choose a new one.
+4. If face sign-in stops working, clean the camera and choose Improve recognition.
+Your PIN only works on this laptop, so it is safe to keep it short and simple to remember.`,
+  },
+  {
+    id: "sso-my-apps",
+    title: "Find and sign in to company apps with single sign-on",
+    category: "accounts",
+    tags: ["single sign-on", "sso", "my apps", "company apps", "app portal", "web apps"],
+    body: `Most work apps use single sign-on: you sign in with your work email and MFA, not a separate account.
+1. Go to myapps.example.com to see every app you have, and click one to open it already signed in.
+2. On an app's own sign-in page, choose Sign in with Microsoft or Continue with SSO, not a username box.
+3. If an app asks you to create an account, stop and use My Apps instead.
+An app missing from My Apps means you do not have it yet; that is an access request, which the help desk routes for approval.`,
+  },
+  {
+    id: "filevault-recovery",
+    title: "Mac asks for a FileVault recovery key or will not unlock",
+    category: "devices",
+    tags: ["filevault", "mac", "macos", "recovery key", "encryption", "locked mac"],
+    body: `Company Macs are encrypted with FileVault. Your files are safe.
+1. On the unlock screen, click the question mark and choose to use your recovery key.
+2. On your phone or another computer, open Company Portal (portal.example.com) > Devices, choose the Mac and click Get recovery key.
+3. Type the key exactly, including the dashes.
+4. After you sign in, the Mac creates a new key automatically.
+If no key is shown, open a ticket from another device with the Mac's serial number.`,
+  },
+  {
+    id: "outlook-signature",
+    title: "Add the company email signature in Outlook",
+    category: "email",
+    tags: ["signature", "email signature", "outlook", "logo", "contact details"],
+    body: `The company signature has your name, job title and phone number in a standard layout.
+1. Copy the template from the Brand page on the intranet and fill in your details.
+2. Outlook for Windows and Mac: Settings > Accounts > Signatures, paste it and set it as the default for new messages and replies.
+3. Outlook on the web: Settings > Mail > Compose and reply.
+4. Outlook on your phone: Settings > Signature, using text only.
+Do not add images other than the logo in the template; they are blocked by many external mail systems.`,
+  },
+  {
+    id: "teams-recording",
+    title: "Record a Teams meeting and find the recording",
+    category: "software",
+    tags: ["teams", "record meeting", "recording", "transcript", "meeting recording", "recap"],
+    body: `1. In the meeting, click More > Record and transcribe > Start recording. Everyone sees a notice that it is being recorded.
+2. Only the organizer and presenters can record; ask the organizer if the option is missing.
+3. After the meeting, the recording and transcript appear in the meeting chat and in Recap.
+4. Recordings are saved to the organizer's OneDrive, or to the channel's SharePoint site for channel meetings.
+Recordings are deleted after 120 days. Download any you must keep.`,
+  },
+  {
+    id: "teams-external",
+    title: "Meet or chat with people outside the company in Teams",
+    category: "software",
+    tags: ["teams", "external", "outside company", "guest", "partner", "vendor"],
+    body: `1. Meetings: invite their email address. They join from the link in a browser or their own Teams and wait in the lobby until you admit them.
+2. Chat: search for their full email address in Teams; this works with other organizations that use Teams.
+3. Shared files: add them as a guest to a team only when you work together for weeks; guests can see that team's channels and files.
+4. Remove guests when the project ends.
+Do not share confidential files in external chats; use a OneDrive link with specific people instead.`,
+  },
+  {
+    id: "onedrive-backup",
+    title: "Back up your Desktop and Documents to OneDrive",
+    category: "software",
+    tags: ["backup", "onedrive", "desktop", "documents", "known folders", "move files"],
+    body: `Your Desktop, Documents and Pictures folders are backed up to OneDrive automatically on company laptops.
+1. Check it: click the OneDrive cloud icon > Settings > Sync and back up > Manage back up. All three folders should be on.
+2. Save work files in those folders or in OneDrive, not in other folders on the C: drive.
+3. On a new laptop, sign in to OneDrive and the backed-up folders return by themselves.
+Files in Downloads are not backed up. Move anything you need out of it.`,
+  },
+  {
+    id: "edge-work-profile",
+    title: "Use your work profile in Microsoft Edge and sync bookmarks",
+    category: "software",
+    tags: ["edge", "browser", "bookmarks", "favorites", "work profile", "sync bookmarks"],
+    body: `Microsoft Edge is the supported browser, and your work profile keeps work sign-ins separate from personal browsing.
+1. Click the profile picture at the top left of Edge and sign in with your work email.
+2. Turn on sync so your favorites, history and saved settings follow you to other laptops.
+3. Use a separate personal profile for personal accounts.
+4. To bring bookmarks from Chrome, go to Settings > Profiles > Import browser data.
+Internal sites and single sign-on work best in the work profile.`,
   },
 ];
 

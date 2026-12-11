@@ -2,7 +2,18 @@
 
 An IT help desk that an AI assistant (Claude or Microsoft Copilot) can run. It is an MCP server: it gives the assistant a small set of tools to answer IT questions from a knowledge base, check for outages, and open and track tickets. When a question needs a person, such as a security incident or an access request, the server escalates it instead of answering.
 
-The company in the knowledge base is hypothetical.
+### The scenario
+
+The knowledge base is written for a hypothetical company, to show how these tools would work for a real IT team. It has about 400 employees working in the office and from home, and runs on these tools:
+
+| Area | Tools |
+|---|---|
+| Email and files | Outlook, Teams, OneDrive, SharePoint, Word, Excel, PowerPoint |
+| Sign-in and security | Microsoft Entra ID single sign-on, MFA with the Authenticator app, Windows Hello |
+| Laptops and phones | Windows 11 and Mac, managed with Intune and Company Portal, encrypted with BitLocker or FileVault |
+| Network and printing | GlobalConnect VPN, office and guest Wi-Fi, FollowMe badge-release printing |
+
+Its IT team works self-service first: help articles for common problems, a status page for outages, and a ticket for everything else. Security incidents and access requests always go to a person. The 51 help articles cover this stack, from VPN and Wi-Fi problems to Intune compliance, BitLocker recovery, SharePoint sync and Teams meetings. The company, its policies and web addresses, and the GlobalConnect and FollowMe products are hypothetical.
 
 ## Demo
 
@@ -58,7 +69,7 @@ A user asks the assistant something like "My VPN keeps dropping." The assistant 
 `search_knowledge_base` makes one of two decisions: answer, or escalate.
 
 1. **Escalation rules run first.** Some questions should never get an automatic answer: "I clicked a link and typed my password", "my laptop was stolen", "I need admin rights", "let me talk to a person". These match simple text rules and go straight to a person.
-2. **Then search.** The question is matched against 39 help articles using BM25, a standard keyword-ranking method.
+2. **Then search.** The question is matched against 51 help articles using BM25, a standard keyword-ranking method.
 3. **Then a confidence check.** If the best article covers less than 40% of the question, the server escalates instead of guessing.
 
 ## Security

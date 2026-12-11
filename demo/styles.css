@@ -135,8 +135,9 @@ button { font: inherit; cursor: pointer; }
 button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* Examples */
-.examples { margin-top: 18px; display: flex; flex-direction: column; gap: 8px; }
+.examples { margin-top: 18px; display: flex; flex-direction: column; gap: 12px; }
 .examples > span { font-size: 0.8rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.example-group h3 { margin: 0 0 6px; font-size: 0.85rem; font-weight: 600; color: var(--text); }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chips button {
   font-size: 0.85rem;
@@ -246,6 +247,23 @@ button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); 
 .how ol { margin: 0 0 16px; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
 .how strong { color: var(--text); font-weight: 600; }
 .how p { margin: 0; }
+.how + .how { margin-top: 32px; }
+
+.hero .scenario {
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-left: 3px solid var(--accent);
+  background: var(--surface);
+  border-radius: 0 10px 10px 0;
+  font-size: 0.9rem;
+}
+.scenario strong { color: var(--text); }
+.scenario a { color: var(--accent); white-space: nowrap; }
+
+.stack { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px; margin: 14px 0 16px; }
+.stack div { padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+.stack dt { font-weight: 600; color: var(--text); margin-bottom: 4px; }
+.stack dd { margin: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; scroll-behavior: auto !important; }

@@ -23,6 +23,7 @@
       <span class="tag">helpdesk-mcp demo</span>
       <h1>What's going wrong?</h1>
       <p>Describe an IT problem. The assistant checks for known outages, searches the help articles, asks follow-up questions, and opens a ticket when it should.</p>
+      <p class="scenario"><strong>The scenario:</strong> you work at a hypothetical 400-person company that runs on Microsoft 365. This demo shows how the helpdesk-mcp tools could run its IT help desk. <a href="#company">About the company</a></p>
     </header>
 
     <div id="thread" class="thread" aria-live="polite"></div>
@@ -39,13 +40,32 @@
 
     <div class="examples" id="examples">
       <span>Try an example</span>
-      <div class="chips">
-        <button type="button">My VPN keeps dropping</button>
-        <button type="button">The printer on the 3rd floor is not working</button>
-        <button type="button">Outlook isn't working</button>
-        <button type="button">I clicked a link in an email and typed my password</button>
-        <button type="button">I need admin rights on my laptop</button>
-        <button type="button">What's for lunch in the cafeteria?</button>
+      <div class="example-group">
+        <h3>Solved by a help article</h3>
+        <div class="chips">
+          <button type="button">My VPN keeps dropping</button>
+          <button type="button">The printer on the 3rd floor is not working</button>
+          <button type="button">Outlook keeps asking for my password</button>
+          <button type="button">My laptop is asking for a BitLocker recovery key</button>
+          <button type="button">Company Portal says my laptop is not compliant</button>
+          <button type="button">How do I record a Teams meeting?</button>
+        </div>
+      </div>
+      <div class="example-group">
+        <h3>Needs more detail first</h3>
+        <div class="chips">
+          <button type="button">Outlook isn't working</button>
+          <button type="button">My computer is acting weird</button>
+          <button type="button">What's for lunch in the cafeteria?</button>
+        </div>
+      </div>
+      <div class="example-group">
+        <h3>Sent straight to a person</h3>
+        <div class="chips">
+          <button type="button">I clicked a link in an email and typed my password</button>
+          <button type="button">I need admin rights on my laptop</button>
+          <button type="button">Can I talk to a person?</button>
+        </div>
       </div>
     </div>
 
@@ -53,6 +73,18 @@
       <h2>Your tickets</h2>
       <p class="note">Demo tickets are saved only in this browser. Nothing is sent anywhere.</p>
       <ul id="ticket-list"></ul>
+    </section>
+
+    <section class="how" id="company">
+      <h2>The company in this demo</h2>
+      <p>A hypothetical company of about 400 people working in the office and from home. Its help articles cover the tools it uses:</p>
+      <dl class="stack">
+        <div><dt>Email and files</dt><dd>Outlook, Teams, OneDrive, SharePoint, Word, Excel, PowerPoint</dd></div>
+        <div><dt>Sign-in and security</dt><dd>Microsoft Entra ID single sign-on, MFA with the Authenticator app, Windows Hello</dd></div>
+        <div><dt>Laptops and phones</dt><dd>Windows 11 and Mac, managed with Intune and Company Portal, encrypted with BitLocker or FileVault</dd></div>
+        <div><dt>Network and printing</dt><dd>GlobalConnect VPN, office Wi-Fi, badge-release printing</dd></div>
+      </dl>
+      <p>How its IT team works: self-service articles first, a status page for outages, and a ticket for everything else. Security incidents and access requests always go to a person.</p>
     </section>
 
     <section class="how">
@@ -63,7 +95,7 @@
         <li><strong>Confidence check.</strong> If the best article covers less than 40% of the question, Claude asks a follow-up question, then offers a ticket instead of guessing.</li>
         <li><strong>Tickets need your yes.</strong> Claude can suggest a ticket, but only your click sends it.</li>
       </ol>
-      <p>The tools are the same ones the helpdesk-mcp server gives Claude and Copilot. The help articles are written for a hypothetical company.</p>
+      <p>The tools are the same ones the helpdesk-mcp server gives Claude and Copilot. The company, its policies and web addresses are hypothetical.</p>
     </section>
   </div>
 
